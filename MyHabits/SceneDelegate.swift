@@ -11,12 +11,43 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     var window: UIWindow?
 
-
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
-        // Use this method to optionally configure and attach the UIWindow `window` to the provided UIWindowScene `scene`.
-        // If using a storyboard, the `window` property will automatically be initialized and attached to the scene.
-        // This delegate does not imply the connecting scene or session are new (see `application:configurationForConnectingSceneSession` instead).
-        guard let _ = (scene as? UIWindowScene) else { return }
+        guard let scene = (scene as? UIWindowScene) else { return }
+
+        let window = UIWindow(windowScene: scene)
+
+        window.tintColor = .RGB_161_22_204
+
+        let tabBarController = UITabBarController()
+
+        let habitsViewController = HabitsViewController()
+
+        let infoViewController = InfoViewController()
+
+        let navigationHabitsViewController = UINavigationController(rootViewController: habitsViewController)
+
+        let navigationInfoViewController = UINavigationController(rootViewController: infoViewController)
+
+        let controllers = [navigationHabitsViewController, navigationInfoViewController]
+
+        tabBarController.viewControllers = controllers
+
+        navigationHabitsViewController.tabBarItem = UITabBarItem(
+            title: "Привычки",
+            image: UIImage(systemName: "list.bullet.circle.fill"),
+            tag: 0
+        )
+
+        navigationInfoViewController.tabBarItem = UITabBarItem(
+            title: "Информация",
+            image: UIImage(systemName: "info.circle.fill"),
+            tag: 1
+        )
+
+        window.rootViewController = tabBarController
+        window.makeKeyAndVisible()
+
+        self.window = window
     }
 
     func sceneDidDisconnect(_ scene: UIScene) {
@@ -46,7 +77,5 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         // Use this method to save data, release shared resources, and store enough scene-specific state information
         // to restore the scene back to its current state.
     }
-
-
 }
 
